@@ -1,6 +1,9 @@
 <h2 class="page-title-blue">Auditoría de Asistencias</h2>
 <div class="header-inline-left">
   <button class="btn-action-blue" (click)="abrirModalCrear()">+ Registrar Marcación Manual</button>
+  <button class="btn-action-pdf" (click)="descargarReportePDF()" title="Descargar todas las marcaciones en formato PDF">
+    <i class="bi bi-file-earmark-pdf-fill"></i> Exportar Reporte PDF
+  </button>
 </div>
 
 <div class="table-card-modern">
@@ -14,6 +17,7 @@
         <th>Almuerzo</th>
         <th>Retorno</th>
         <th>Salida</th>
+        <th>Ubicación</th>
         <th>Acciones</th>
       </tr>
     </thead>
@@ -27,6 +31,15 @@
           <td>{{ m.inicioDescanso || '--:--' }}</td>
           <td>{{ m.finDescanso || '--:--' }}</td>
           <td class="text-danger">{{ m.horaSalida || '--:--' }}</td>
+          <td>
+            @if (m.latitud !== null && m.latitud !== undefined && m.longitud !== null && m.longitud !== undefined) {
+              <a [href]="'https://www.google.com/maps?q=' + m.latitud + ',' + m.longitud" target="_blank" (click)="$event.stopPropagation()" style="color: #E67E22; text-decoration: none; font-weight: bold;">
+                <i class="bi bi-geo-alt-fill"></i> Ver Mapa
+              </a>
+            } @else {
+              <span style="color: #bbb; font-size: 0.85em;">Sin GPS</span>
+            }
+          </td>
           <td class="acciones" (click)="$event.stopPropagation()">
             <button class="btn-icon-delete" (click)="eliminar(m.idMarcacion!)" title="Eliminar">
                 <i class="bi bi-trash3-fill"></i>
@@ -35,7 +48,7 @@
         </tr>
       } @empty {
         <tr>
-          <td colspan="8" class="no-data">Cargando registros de asistencia diaria...</td>
+          <td colspan="9" class="no-data">Cargando registros de asistencia diaria...</td>
         </tr>
       }
     </tbody>

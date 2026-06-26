@@ -3,12 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Empleado } from '../models/empleado';
 
+import { environment } from '../../environments/environment';
+
 @Injectable({
   providedIn: 'root'
 })
 export class EmpleadoService {
 
-  private apiUrl = 'https://localhost:7084/api/Empleados';
+  private apiUrl = `${environment.apiUrl}/Empleados`;
 
   constructor(private http: HttpClient) {}
 

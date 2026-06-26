@@ -1,8 +1,13 @@
 export interface Marcacion {
   idMarcacion: number;
   idEmpleado: number;
-  fechaHora: string;
-  tipoMarcacion: string;
-  latitud: number;
-  longitud: number;
+  fecha: string;
+  horaEntrada?: string;
+  horaSalida?: string;
+  inicioDescanso?: string;
+  finDescanso?: string;
+  latitud?: number;
+  longitud?: number;
+  foto?: string;
+  estado: boolean;
 }

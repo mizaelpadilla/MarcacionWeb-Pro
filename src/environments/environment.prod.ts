@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://localhost:7084/api' // Cambiar por la URL real en producción
+  apiUrl: 'http://localhost:5025/api' // Cambiar por la URL real en producción
 };
